@@ -1,0 +1,68 @@
+@if (remote.status() === 'pin') {
+  <div class="pin">
+    <div class="logo">DAW Remote</div>
+    <p [class.err]="remote.pinError()">{{ remote.pinError() ? 'PIN incorrecto' : 'PIN del ordenador' }}</p>
+    <input class="pi" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" autofocus
+           [value]="pinValue()" (input)="onPinInput($any($event.target).value)" />
+    @if (showServer()) {
+      <input class="srv" aria-label="Servidor" placeholder="192.168.1.20:8765"
+             [value]="serverValue()" (input)="serverValue.set($any($event.target).value)" />
+    }
+    <button class="link" (click)="showServer.set(!showServer())">
+      {{ showServer() ? 'Usar este mismo servidor' : 'Conectar a otro ordenador' }}
+    </button>
+  </div>
+} @else {
+  <div class="app">
+    <header class="top">
+      <div class="grp">
+        @for (b of banks; track b.id) {
+          <button class="ib" [attr.aria-label]="b.label" [title]="b.label" (click)="bank(b.id)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="b.path" />
+            </svg>
+          </button>
+        }
+      </div>
+      <div class="grp">
+        @for (b of buttons; track b.id) {
+          <button class="ib" [class]="'ib ' + b.id + (isOn(b.id) ? ' on' : '')"
+                  [attr.aria-label]="b.label" [title]="b.label" (click)="press(b.id)">
+            <svg viewBox="0 0 24 24" [attr.fill]="b.fill ? 'currentColor' : 'none'" stroke="currentColor"
+                 [attr.stroke-width]="b.fill ? 0 : 2" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="b.path" />
+            </svg>
+          </button>
+        }
+      </div>
+      <div class="lcd">{{ st()?.tc || '--:--:--:--' }}</div>
+      <span class="sp"></span>
+      <div class="info" [title]="st()?.detail ?? ''">
+        <span class="dot" [class.on]="st()?.online"></span>
+        <span class="daw">{{ st()?.daw ?? '…' }}</span>
+        <span class="cnt">{{ tracks().length }} pistas</span>
+      </div>
+    </header>
+
+    <dr-overview [tracks]="tracks()" [first]="first()" [last]="last()"
+                 [winStart]="st()?.window?.start ?? 0" [winSize]="st()?.window?.size ?? 0" (jump)="jump($event)" />
+
+    <main class="mix">
+      <cdk-virtual-scroll-viewport #vp orientation="horizontal" [itemSize]="item" class="vp"
+                                   (scrolledIndexChange)="updateView()" (scroll)="updateView()">
+        <dr-strip *cdkVirtualFor="let t of tracks(); let i = index; trackBy: byId" [track]="t" [index]="i" />
+      </cdk-virtual-scroll-viewport>
+      @if (!tracks().length) {
+        <div class="empty">
+          <strong>{{ st()?.online ? 'La sesión no tiene pistas' : 'Esperando al DAW…' }}</strong>
+          <span>{{ st()?.detail }}</span>
+        </div>
+      }
+    </main>
+
+    @if (remote.status() === 'offline') {
+      <div class="ban">Sin conexión con el ordenador. Reintentando…</div>
+    }
+    <footer class="foot">{{ st()?.detail }}</footer>
+  </div>
+}

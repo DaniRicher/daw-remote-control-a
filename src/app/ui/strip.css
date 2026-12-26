@@ -1,0 +1,33 @@
+:host { display: block; width: 100px; height: 100%; padding: 0 2px; box-sizing: border-box; }
+.s { height: 100%; display: flex; flex-direction: column; gap: 7px; padding: 7px 7px 0; box-sizing: border-box;
+  background: linear-gradient(180deg, #1d1f23, #18191c); border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+.s.off dr-meter { opacity: .35; }
+.top { display: flex; align-items: center; gap: 5px; font: 600 9.5px ui-monospace, Menlo, monospace; color: #7f7d78; margin: -1px 0 -3px; }
+.led { width: 6px; height: 6px; border-radius: 50%; background: #3a3c41; flex: none; }
+.led.on { background: #5fcf7b; box-shadow: 0 0 6px #5fcf7b; }
+.type { margin-left: auto; letter-spacing: .04em; }
+.hide { visibility: hidden; }
+.btns { display: flex; gap: 3px; }
+.b { flex: 1; height: 26px; border-radius: 6px; background: #2a2c31; border: 1px solid #34373d; color: #a9a6a0; padding: 0;
+  font: 700 12px system-ui, sans-serif; display: grid; place-items: center; box-shadow: 0 1px 0 rgba(0,0,0,.4); cursor: pointer; }
+.b svg { width: 11px; height: 11px; }
+.b.rec { color: #c45850; }
+.b.rec.on { background: #e5483d; border-color: #e5483d; color: #fff; box-shadow: 0 0 10px rgba(229,72,61,.5); }
+.b.solo.on { background: #e9c24a; border-color: #e9c24a; color: #2a2105; box-shadow: 0 0 10px rgba(233,194,74,.45); }
+.b.mute.on { background: #ef8a3a; border-color: #ef8a3a; color: #2a1505; box-shadow: 0 0 10px rgba(239,138,58,.45); }
+.fz { flex: 1; min-height: 70px; display: flex; gap: 5px; padding: 2px 0 4px; }
+.nm { margin: 0 -7px; padding: 7px 4px 9px; text-align: center; background: #141518; border: 0; border-top: 3px solid var(--c);
+  color: #e7e5e0; font: 600 12px system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.s.sel .nm { background: var(--c); color: #0c0c0d; }
+@media (max-height: 520px) {
+  .s { gap: 5px; padding-top: 5px; }
+  dr-pan ::ng-deep svg { width: 30px; height: 30px; }
+  dr-pan ::ng-deep span { display: none; }
+  .b { height: 22px; }
+  .pans { height: 30px; }
+  .pans dr-pan ::ng-deep svg { width: 26px; height: 26px; }
+  .nm { padding: 4px 4px 5px; font-size: 11px; }
+}
+.pans { display: flex; justify-content: space-between; align-items: center; gap: 2px; margin: 0 -3px; height: 51px; }
+.nm.edit { width: auto; outline: none; background: #07080a; border-top-color: #f2a33a; cursor: text;
+  -webkit-user-select: text; user-select: text; }

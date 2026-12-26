@@ -1,0 +1,5 @@
+:root { color-scheme: dark; }
+* { -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #0e0f11; color: #e7e5e0; overflow: hidden;
+  font: 13px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
